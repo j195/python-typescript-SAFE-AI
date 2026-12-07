@@ -27,3 +27,14 @@ Then open <http://127.0.0.1:8000>. Node.js is not needed to run the app.
 - Ingestion removes duplicate date/service rows and replaces missing or negative numeric values with zero.
 
 The sample data is synthetic; costs and usage are for demonstration only.
+
+## Rebuild the frontend
+
+The compiled `web/app.js` is included, so Node.js is not required to run the app. If you edit `src/app.ts` and want to rebuild the bundle, install the locked development dependency and build it:
+
+```bash
+npm install
+npm run build
+```
+
+Git ignores `node_modules`; `package.json` and `package-lock.json` specify the TypeScript compiler.
