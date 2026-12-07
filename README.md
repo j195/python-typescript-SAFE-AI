@@ -1,29 +1,29 @@
-# Northstar Ops — usage overview
+# Ops Usage Dashboard
 
-A lightweight operations dashboard for 30 days of activity across eight services. The Python standard-library server exposes a small JSON API and serves the TypeScript-powered interface.
+A small operations dashboard for reviewing 30 days of usage across eight services. It has a Python standard-library API and a TypeScript frontend with a checked-in browser bundle.
 
-## Run it
+## Run the app
 
-Requires Python 3.10 or newer. From this folder, run:
+Requires Python 3.10 or newer.
 
-```bash
-run.bat
-```
+On Windows, from this folder run `run.bat` in Command Prompt or ` .\run.bat` in PowerShell (remove the leading space inside the command). The launcher uses `PYTHON_HOME`, `py -3`, or `python`, in that order.
 
-Then open <http://127.0.0.1:8000>. On Windows, run `run.bat` from Command Prompt or `.\run.bat` from PowerShell. The launcher uses `PYTHON_HOME` when set, then `py -3` or `python` from `PATH`. On macOS or Linux, run `python3 app.py`. The server creates the deterministic sample CSV in `data/usage.csv` on first launch. The API is available at `/api/usage` and `/api/health`.
+On macOS or Linux, run `python3 app.py`.
 
-To rebuild the frontend from TypeScript, install the development dependency with `npm install` and run `npm run build`. The compiled `web/app.js` is checked in so running the app does not require Node.js or npm.
+Then open <http://127.0.0.1:8000>. Node.js is not needed to run the app.
 
-## Dashboard
+## What it shows
 
-- Request volume, error rate, and estimated spend for the selected window
-- Service and date filters, plus service search
-- Daily request trend and per-service breakdown with latency and error rate
-- Automatic callout when a service's daily request average rises more than 8% in the second half of the selected period
+- Total requests, error rate, and estimated cost
+- Service, date-range, and service-name search filters
+- Daily request volume and a per-service breakdown with latency and error rate
+- An automatic callout when a service's daily requests trend upward
 
-## Data cleanup
+## API and sample data
 
-The sample includes an intentional duplicate, a missing request count, and a negative cost. The API drops duplicate `(date, service)` records, replaces missing or negative numeric values with zero, and reports cleanup counts in the response. Filtering and aggregation happen server-side, so every card and chart uses the same cleaned rows.
+- `GET /api/usage` returns cleaned usage records and supports service, date, and search filters.
+- `GET /api/health` reports whether the API is running.
+- The first run creates synthetic 30-day data for eight services in `data/usage.csv`.
+- Ingestion removes duplicate date/service rows and replaces missing or negative numeric values with zero.
 
-The sample figures are synthetic and are only suitable for demonstrating the page.
-
+The sample data is synthetic; costs and usage are for demonstration only.
