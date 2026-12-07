@@ -10,7 +10,7 @@ Requires Python 3.10 or newer. From this folder, run:
 run.bat
 ```
 
-Then open <http://127.0.0.1:8000>. The Windows launcher uses `C:\python\Python314\python.exe` when present, then falls back to `python` on `PATH`. On other platforms, start it with `python3 app.py`. The server creates the deterministic sample CSV in `data/usage.csv` on first launch. The API is available at `/api/usage` and `/api/health`.
+Then open <http://127.0.0.1:8000>. On Windows, run `run.bat` from Command Prompt or `.un.bat` from PowerShell. The launcher uses `py -3` or `python` from `PATH`. On macOS or Linux, run `python3 app.py`. The server creates the deterministic sample CSV in `data/usage.csv` on first launch. The API is available at `/api/usage` and `/api/health/.
 
 To rebuild the frontend from TypeScript, install the development dependency with `npm install` and run `npm run build`. The compiled `web/app.js` is checked in so running the app does not require Node.js or npm.
 
@@ -27,6 +27,3 @@ The sample includes an intentional duplicate, a missing request count, and a neg
 
 The sample figures are synthetic and are only suitable for demonstrating the page.
 
-## Optional Python PATH setup
-
-The Windows launcher sets `PYTHON_HOME` for its own process and does not need a global PATH change. To make `python` available in new terminals too, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-python-env.ps1` once from this folder, then open a new terminal.

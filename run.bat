@@ -1,9 +1,15 @@
 @echo off
 setlocal
-set "PYTHON_HOME=C:\python\Python314"
-set "PATH=%PYTHON_HOME%;%PATH%"
-if exist "%PYTHON_HOME%\python.exe" (
-  "%PYTHON_HOME%\python.exe" "%~dp0app.py"
-) else (
-  python "%~dp0app.py"
+cd /d "%~dp0"
+where py >nul 2>nul
+if not errorlevel 1 (
+  py -3 app.py
+  exit /b %errorlevel%
 )
+where python >nul 2>nul
+if not errorlevel 1 (
+  python app.py
+  exit /b %errorlevel%
+)
+echo Python 3.10 or newer is required. Install Python and make "py" or "python" available on PATH.
+exit /b 1
