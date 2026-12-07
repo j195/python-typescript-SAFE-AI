@@ -6,7 +6,7 @@ A small operations dashboard for reviewing 30 days of usage across eight service
 
 Requires Python 3.10 or newer.
 
-On Windows, from this folder run `run.bat` in Command Prompt or ` .\run.bat` in PowerShell (remove the leading space inside the command). The launcher uses `PYTHON_HOME`, `py -3`, or `python`, in that order.
+On Windows, from this folder run `run.bat` in Command Prompt or `.\run.bat` in PowerShell. The launcher uses `PYTHON_HOME`, `py -3`, or `python`, in that order.
 
 On macOS or Linux, run `python3 app.py`.
 
