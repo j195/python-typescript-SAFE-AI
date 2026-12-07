@@ -10,7 +10,7 @@ Requires Python 3.10 or newer. From this folder, run:
 run.bat
 ```
 
-Then open <http://127.0.0.1:8000>. On Windows, run `run.bat` from Command Prompt or `.\run.bat` from PowerShell. The launcher uses `py -3` or `python` from `PATH`. On macOS or Linux, run `python3 app.py`. The server creates the deterministic sample CSV in `data/usage.csv` on first launch. The API is available at `/api/usage` and `/api/health`.
+Then open <http://127.0.0.1:8000>. On Windows, run `run.bat` from Command Prompt or `.\run.bat` from PowerShell. The launcher uses `PYTHON_HOME` when set, then `py -3` or `python` from `PATH`. On macOS or Linux, run `python3 app.py`. The server creates the deterministic sample CSV in `data/usage.csv` on first launch. The API is available at `/api/usage` and `/api/health`.
 
 To rebuild the frontend from TypeScript, install the development dependency with `npm install` and run `npm run build`. The compiled `web/app.js` is checked in so running the app does not require Node.js or npm.
 
