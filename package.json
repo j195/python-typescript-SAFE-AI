@@ -1,0 +1,11 @@
+{
+  "name": "northstar-ops-usage",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~4.9.5"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Usage overview — Northstar Ops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="rail"><div class="brand"><span class="brand-mark">N</span><span>northstar</span></div><div class="rail-label">WORKSPACE</div><a class="nav active"><span>◫</span> Overview</a><a class="nav"><span>◷</span> Services</a><a class="nav"><span>⌁</span> Alerts <i>2</i></a><div class="rail-bottom"><div class="avatar">JD</div><div><b>Jordan Davis</b><small>Operations lead</small></div><span class="dots">···</span></div></aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="live-dot"></span><span>All systems operational</span><button class="icon-button" aria-label="Notifications">♧<b class="notice"></b></button></div></header>
+      <section class="page-heading"><div><div class="eyebrow">MONDAY, JUNE 30, 2025 <span class="fresh"><i></i> LIVE DATA</span></div><h1>Usage overview</h1><p>A clear picture of your services, at a glance.</p></div><button id="refresh" class="refresh"><span>↻</span> Refresh data</button></section>
+      <section class="filters"><label class="control service-control"><span class="control-label">SERVICE</span><select id="service"><option value="all">All services</option></select></label><label class="control date-control"><span class="control-label">FROM</span><input type="date" id="start"></label><span class="range-dash">—</span><label class="control date-control"><span class="control-label">TO</span><input type="date" id="end"></label><label class="control search-control"><span class="control-label">SEARCH</span><span class="search-input"><span>⌕</span><input id="search" placeholder="Find a service…"></span></label><button id="reset" class="reset">Reset filters</button></section>
+      <section class="metrics"><article class="metric"><div class="metric-top"><span>Total requests</span><span class="metric-icon indigo">↗</span></div><div class="metric-value" id="totalRequests">—</div><div class="metric-foot"><span class="trend up" id="requestChange">—</span><span>in selected period</span><span class="spark" id="sparkRequests"></span></div></article><article class="metric"><div class="metric-top"><span>Error rate</span><span class="metric-icon coral">⌁</span></div><div class="metric-value" id="errorRate">—</div><div class="metric-foot"><span class="trend up" id="errorChange">—</span><span>in selected period</span><span class="spark coral-spark" id="sparkErrors"></span></div></article><article class="metric"><div class="metric-top"><span>Estimated cost</span><span class="metric-icon mint">$</span></div><div class="metric-value" id="totalCost">—</div><div class="metric-foot"><span class="trend neutral" id="costNote">Estimated spend</span><span>across selected services</span><span class="spark mint-spark" id="sparkCost"></span></div></article></section>
+      <section class="content-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h2>Service activity</h2><p>Daily request volume across your services</p></div><div class="chart-legend"><i></i> Requests <span class="legend-date" id="rangeLabel"></span></div></div><div class="chart-wrap"><div class="y-labels"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div><div class="chart" id="chart"><div class="gridlines"><i></i><i></i><i></i><i></i><i></i></div><svg id="chartSvg" viewBox="0 0 760 208" preserveAspectRatio="none" aria-label="Requests by day"></svg><div class="x-labels" id="xLabels"></div></div></div></article><article class="panel insight-panel"><div class="insight-title"><span class="insight-symbol">✳</span><span>WORTH A LOOK</span><span class="insight-new">NEW</span></div><h2 id="insightTitle">Finding your signal…</h2><p id="insightText">Checking the last 30 days of service activity.</p><div class="insight-divider"></div><div class="insight-detail"><span>Largest recent shift</span><b id="insightValue">—</b></div><button id="insightFilter" class="insight-link">Explore service <span>→</span></button></article></section>
+      <section class="panel table-panel"><div class="panel-heading table-heading"><div><h2>Service breakdown</h2><p>Performance over the selected period</p></div><span class="row-count" id="rowCount">— services</span></div><div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>REQUESTS</th><th>ERROR RATE</th><th>AVG. LATENCY</th><th>EST. COST</th><th>30 DAY TREND</th></tr></thead><tbody id="serviceRows"></tbody></table></div></section>
+      <footer><span>Data updates automatically <b>·</b> Last refreshed <span id="updatedAt">just now</span></span><span>OPS CONSOLE <b>·</b> v1.0</span></footer>
+    </main>
+  </body>
+</html>
