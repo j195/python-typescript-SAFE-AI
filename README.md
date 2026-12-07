@@ -26,3 +26,7 @@ To rebuild the frontend from TypeScript, install the development dependency with
 The sample includes an intentional duplicate, a missing request count, and a negative cost. The API drops duplicate `(date, service)` records, replaces missing or negative numeric values with zero, and reports cleanup counts in the response. Filtering and aggregation happen server-side, so every card and chart uses the same cleaned rows.
 
 The sample figures are synthetic and are only suitable for demonstrating the page.
+
+## Optional Python PATH setup
+
+The Windows launcher sets `PYTHON_HOME` for its own process and does not need a global PATH change. To make `python` available in new terminals too, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-python-env.ps1` once from this folder, then open a new terminal.
