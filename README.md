@@ -38,3 +38,5 @@ npm run build
 ```
 
 Git ignores `node_modules`; `package.json` and `package-lock.json` specify the TypeScript compiler.
+
+Added an optional Rebuild the frontend section to README.md Clones don’t need node_modules or Node.js to run the app because web/app.js is committed. To rebuild after editing TypeScript, they can run npm install and npm run build
